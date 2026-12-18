@@ -6,9 +6,21 @@ bank and it does not give financial, tax, or credit advice.
 """
 
 import csv
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+
+AMOUNT = re.compile(r"[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)?(?:\.\d+)?")
+
+
+def read_amount(text):
+    """Return the number, or raise ValueError when the grouping is unclear."""
+    text = text.strip()
+    if not AMOUNT.fullmatch(text) or not any(c.isdigit() for c in text):
+        raise ValueError(text)
+    return float(text.replace(",", ""))
 
 
 def main():
@@ -34,8 +46,15 @@ def main():
             description = (row.get("description") or "").strip()
             when = (row.get("date") or "").strip()
             month = when[:7]
+            if None in row:
+                print(
+                    f"skip row with more fields than the header "
+                    f"(an amount with a comma needs quotes): {row!r}",
+                    file=sys.stderr,
+                )
+                continue
             try:
-                amount = float((row.get("amount") or "").replace(",", ""))
+                amount = read_amount(row.get("amount") or "")
             except ValueError:
                 print(f"skip non-numeric amount: {row!r}", file=sys.stderr)
                 continue
