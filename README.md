@@ -43,7 +43,3 @@ A longer walkthrough is in the article [Total a bank CSV by month without giving
 ## Optional packaged versions
 
 I also sell two offline kits of my own. They are my products, not affiliate links, and you do not need either to use this script: a $14 household monthly report (https://payhip.com/b/DxPfZ) and a $5 header cleanup and duplicate removal kit (https://payhip.com/b/x6Qqh).
-
-## License
-
-Free to use, not to resell. See [LICENSE](LICENSE).
